@@ -1,51 +1,19 @@
-# Armor Atelier
+# Armor Craft: fresh start
 
-A browser-based 3D armor design sandbox. Dress a neutral mannequin from a 103-part catalogue, reshape
-every piece with viewport handles, layer cloth / mail / plate, attach horns, crests and faceplates to
-any surface, recolour, and save reusable designs.
+Rebuilt from the ground up. Step 1 is the figure the armour will be made for: a heroically proportioned man, 1.90 m tall.
 
-![Fantasy Horned Guardian](docs/screenshots/e2e-preset-horned.png)
+- `model/hero.glb`: game model, about 120k triangles. `model/hero.blend`: full-detail sculpt. `model/hero.json`: measurements and joint positions.
+- `index.html`: 3D viewer (serve the folder with any static web server).
+- `figure/recipe.py`: proportions, every one a number. `figure/sculpt.py`: muscle definition, drawn as brush strokes. `figure/build.py`: pose.
 
-## Run it
+## Rebuild
 
-```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # type-check + production build in dist/
-npm run preview    # serve the build on http://localhost:4173
-```
+    pip install bpy numpy scipy pillow
+    git clone --depth 1 https://github.com/makehumancommunity/makehuman
+    python3 figure/export.py model          # or: python3 figure/preview.py test full upper face
 
-Requires Node 20+ and a WebGL-capable browser. No external services or downloaded assets:
-all geometry and textures are procedural.
+## Credit
 
-## Test it
+The base anatomy, shape targets and skeleton are from the [MakeHuman](https://github.com/makehumancommunity/makehuman) assets, released as CC0 (public domain).
 
-```bash
-npm test                                   # 141 unit tests (vitest)
-CHROME_PATH=/usr/bin/google-chrome npm run test:e2e   # 13 browser tests (Playwright)
-```
-
-See [docs/TESTING.md](docs/TESTING.md) for what is covered and the manual QA scripts.
-
-## Controls
-
-| Action | Input |
-| --- | --- |
-| Orbit / pan / zoom | drag / right-drag / scroll |
-| Equip a part | click a catalogue card, or drag it onto the mannequin |
-| Attach an accessory | click its card, then click an armor surface (green ghost = valid) |
-| Reshape | select a piece, drag the coloured handles (amber trim, blue size, green profile) |
-| Slide an accessory | drag the selected accessory across the surface |
-| Tools | Q select, W move, E rotate, R scale, T morph |
-| Undo / redo | Ctrl+Z / Ctrl+Shift+Z |
-| Duplicate, mirror, focus, hide, delete | Ctrl+D, M, F, H, Del |
-| Save | Ctrl+S |
-
-Three finished example designs are under **Designs** in the top bar.
-
-## Documentation
-
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) - systems, data model, how to add a component
-- [docs/TESTING.md](docs/TESTING.md) - automated and manual tests
-- [docs/PROGRESS.md](docs/PROGRESS.md) - what is done, known limitations, next steps
-- [docs/DESIGN_NOTES.md](docs/DESIGN_NOTES.md) - design decisions and trade-offs
+The previous project is on `main`.
